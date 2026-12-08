@@ -1,0 +1,42 @@
+FAST READ-ONLY INCIDENT RESPONSE AUDIT
+Host: prod-app-01 | UTC Time: 20261208_091500Z | Kernel: Linux prod-app-01 6.8.0-49-generic #49-Ubuntu SMP x86_64 GNU/Linux
+Output Directory: /tmp/ir_audit_prod-app-01_20261208_091500Z
+
+==================== 1. TAILSCALE & TUNNELING CHECK ====================
+[OK]    No Tailscale or common covert tunnel binaries/interfaces found.
+
+==================== 2. SSH AUTHORIZED KEYS & CONFIG ====================
+[WARN]  Authorized SSH keys dumped to evidence/ssh_authorized_keys.txt (verify every key manually):
+>>> FILE: /root/.ssh/authorized_keys | Keys: 1 | Modified: 2026-08-14 11:22:09.000000000 +0000
+>>> FILE: /home/deploy/.ssh/authorized_keys | Keys: 2 | Modified: 2026-10-03 06:45:18.000000000 +0000
+[OK]    No authorized_keys files modified in the last 7 days.
+
+==================== 3. USER ACCOUNTS & PRIVILEGE CHECK ====================
+[OK]    No non-root UID 0 accounts.
+[OK]    No empty password hashes in /etc/shadow.
+Users with interactive login shells:
+root (UID:0, Shell:/bin/bash)
+deploy (UID:1001, Shell:/bin/bash)
+Privileged groups (sudo/wheel/admin/docker):
+sudo:x:27:deploy
+docker:x:998:deploy
+
+==================== 4. SERVICES & PERSISTENCE ====================
+[OK]    No custom systemd/init.d service files modified in last 14 days.
+[OK]    No obvious malicious ExecStart patterns in /etc/systemd/system/.
+[OK]    /etc/ld.so.preload is clean/absent.
+
+==================== 5. CRON JOBS & TIMERS ====================
+[OK]    No obvious malicious one-liners detected in crontabs (full dump in evidence/all_crontabs.txt).
+
+==================== 6. MALICIOUS SCRIPTS, PROCESSES & NETWORK ====================
+[ALERT] Process(es) running from DELETED binaries (fileless/malware indicator):
+lrwxrwxrwx 1 root root 0 Nov 19 04:12 /proc/1482/exe -> /usr/bin/python3.12 (deleted)
+[OK]    No known miner/reverse-shell process patterns matched.
+[OK]    No suspicious scripts/executables in /tmp, /var/tmp, or /dev/shm.
+
+==================== AUDIT COMPLETE ====================
+Total [ALERT] Findings: 1
+Evidence Archive : /tmp/ir_evidence_prod-app-01_20261208_091500Z.tar.gz
+SHA-256 Checksum : 4f9c2e8a71b0d53e6a19c8427b5d0f3e1c9a8b7d6e5f4a3b2c1d0e9f8a7b6c5d  /tmp/ir_evidence_prod-app-01_20261208_091500Z.tar.gz
+Cleanup (after copying archive off host): rm -rf /tmp/ir_audit_prod-app-01_20261208_091500Z /tmp/ir_evidence_prod-app-01_20261208_091500Z.tar.gz /tmp/ir_evidence_prod-app-01_20261208_091500Z.tar.gz.sha256
